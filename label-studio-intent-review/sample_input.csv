@@ -1,0 +1,23 @@
+transcript_id,transcript,output
+T-0001,"[01] Agent (00:00:04): Thanks for calling, this is Priya. Am I speaking with Mr Tan?
+[02] Customer (00:00:11): Yes. I'm calling about order 88213.
+[03] Agent (00:00:16): I can see it was delivered on Monday. What happened?
+[04] Customer (00:00:21): The box arrived crushed and the screen is cracked. I want it replaced.
+[05] Agent (00:00:33): I'm sorry. Do you still have the packaging?
+[06] Customer (00:00:39): Yes, and I took photos of the damage when I opened it.
+[07] Agent (00:00:52): Thank you. I'll raise a damage claim and send a prepaid return label.
+[08] Customer (00:01:03): How long until the replacement ships?
+[09] Agent (00:01:09): Once the return is scanned, the replacement goes out in 2 business days.
+[10] Customer (00:01:18): And will the refund go back to the same card?
+[11] Agent (00:01:25): There is no refund here, it's a straight replacement. Card details are unchanged.","[{""intent_id"": ""I1"", ""label"": ""Damaged Item Replacement"", ""confidence"": 0.93, ""rationale"": ""Customer reports transit damage and asks for a replacement."", ""evidence"": [""The box arrived crushed and the screen is cracked. I want it replaced."", ""I took photos of the damage when I opened it""]}, {""intent_id"": ""I2"", ""label"": ""Replacement Timeline Enquiry"", ""confidence"": 0.71, ""rationale"": ""Asks when the replacement will ship; answered with a 2-day SLA."", ""evidence"": [""How long until the replacement ships?""]}, {""intent_id"": ""I3"", ""label"": ""Refund Method Enquiry"", ""confidence"": 0.61, ""rationale"": ""Asks where money would be returned, not requesting a refund."", ""evidence"": [""And will the refund go back to the same card?""]}, {""intent_id"": ""I4"", ""label"": ""Price Match Request"", ""confidence"": 0.24, ""rationale"": ""Weak: no price discussion anywhere in the transcript."", ""evidence"": [""I can see it was delivered on Monday.""]}]"
+T-0002,"[01] Agent (00:00:05): Good afternoon, how can I help today?
+[02] Customer (00:00:12): I want to cancel my subscription, it renews next week.
+[03] Agent (00:00:24): I can do that. Can I ask why you're leaving?
+[04] Customer (00:00:31): It's too expensive now that the discount ended. It went from 9 to 19 a month.
+[05] Agent (00:00:45): Understood. I'll process the cancellation today.
+[06] Customer (00:00:53): Before that, can I download my data? I have three years of notes in there.
+[07] Agent (00:01:02): Yes, there's an export in settings, and it stays available for 30 days.
+[08] Customer (00:01:11): Good. And will I be charged for this month?
+[09] Agent (00:01:18): No, the current period is already paid and the next charge is cancelled.
+[10] Customer (00:01:29): Okay, please go ahead.
+[11] Agent (00:01:36): Done. You'll get a confirmation email within an hour.","[{""intent_id"": ""I1"", ""label"": ""Subscription Cancellation"", ""confidence"": 0.9, ""rationale"": ""Explicit cancellation request with a renewal deadline."", ""evidence"": [""I want to cancel my subscription, it renews next week.""]}, {""intent_id"": ""I2"", ""label"": ""Pricing Complaint"", ""confidence"": 0.78, ""rationale"": ""States the discount ended and the price doubled."", ""evidence"": [""It's too expensive now that the discount ended. It went from 9 to 19 a month.""]}, {""intent_id"": ""I3"", ""label"": ""Data Export Request"", ""confidence"": 0.82, ""rationale"": ""Asks to download their data before closing the account."", ""evidence"": [""Before that, can I download my data? I have three years of notes in there.""]}, {""intent_id"": ""I4"", ""label"": ""Billing Date Enquiry"", ""confidence"": 0.66, ""rationale"": ""Asks whether the current month will be charged."", ""evidence"": [""And will I be charged for this month?""]}, {""intent_id"": ""I5"", ""label"": ""Upgrade Request"", ""confidence"": 0.21, ""rationale"": ""Over-call: no upgrade or plan-change language present."", ""evidence"": [""the current period is already paid and the next charge is cancelled""]}]"

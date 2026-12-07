@@ -1,0 +1,164 @@
+[
+  {
+    "data": {
+      "transcript_id": "T-0001",
+      "transcript": "[01] Agent (00:00:04): Thanks for calling, this is Priya. Am I speaking with Mr Tan?\n[02] Customer (00:00:11): Yes. I'm calling about order 88213.\n[03] Agent (00:00:16): I can see it was delivered on Monday. What happened?\n[04] Customer (00:00:21): The box arrived crushed and the screen is cracked. I want it replaced.\n[05] Agent (00:00:33): I'm sorry. Do you still have the packaging?\n[06] Customer (00:00:39): Yes, and I took photos of the damage when I opened it.\n[07] Agent (00:00:52): Thank you. I'll raise a damage claim and send a prepaid return label.\n[08] Customer (00:01:03): How long until the replacement ships?\n[09] Agent (00:01:09): Once the return is scanned, the replacement goes out in 2 business days.\n[10] Customer (00:01:18): And will the refund go back to the same card?\n[11] Agent (00:01:25): There is no refund here, it's a straight replacement. Card details are unchanged.",
+      "legend": "I1 — Damaged Item Replacement (0.93) · turn 4 · chars 249-319 | turn 6 · chars 422-466\nI2 — Replacement Timeline Enquiry (0.71) · turn 8 · chars 587-624\nI3 — Refund Method Enquiry (0.61) · turn 10 · chars 747-792\nI4 — Price Match Request (0.24) · turn 3 · chars 170-207",
+      "intent_count": 4
+    },
+    "predictions": [
+      {
+        "model_version": "intent-clf",
+        "score": 1.0,
+        "result": [
+          {
+            "from_name": "evidence",
+            "to_name": "transcript",
+            "type": "labels",
+            "value": {
+              "start": 249,
+              "end": 319,
+              "text": "The box arrived crushed and the screen is cracked. I want it replaced.",
+              "labels": [
+                "I1"
+              ]
+            }
+          },
+          {
+            "from_name": "evidence",
+            "to_name": "transcript",
+            "type": "labels",
+            "value": {
+              "start": 422,
+              "end": 466,
+              "text": "I took photos of the damage when I opened it",
+              "labels": [
+                "I1"
+              ]
+            }
+          },
+          {
+            "from_name": "evidence",
+            "to_name": "transcript",
+            "type": "labels",
+            "value": {
+              "start": 587,
+              "end": 624,
+              "text": "How long until the replacement ships?",
+              "labels": [
+                "I2"
+              ]
+            }
+          },
+          {
+            "from_name": "evidence",
+            "to_name": "transcript",
+            "type": "labels",
+            "value": {
+              "start": 747,
+              "end": 792,
+              "text": "And will the refund go back to the same card?",
+              "labels": [
+                "I3"
+              ]
+            }
+          },
+          {
+            "from_name": "evidence",
+            "to_name": "transcript",
+            "type": "labels",
+            "value": {
+              "start": 170,
+              "end": 207,
+              "text": "I can see it was delivered on Monday.",
+              "labels": [
+                "I4"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "data": {
+      "transcript_id": "T-0002",
+      "transcript": "[01] Agent (00:00:05): Good afternoon, how can I help today?\n[02] Customer (00:00:12): I want to cancel my subscription, it renews next week.\n[03] Agent (00:00:24): I can do that. Can I ask why you're leaving?\n[04] Customer (00:00:31): It's too expensive now that the discount ended. It went from 9 to 19 a month.\n[05] Agent (00:00:45): Understood. I'll process the cancellation today.\n[06] Customer (00:00:53): Before that, can I download my data? I have three years of notes in there.\n[07] Agent (00:01:02): Yes, there's an export in settings, and it stays available for 30 days.\n[08] Customer (00:01:11): Good. And will I be charged for this month?\n[09] Agent (00:01:18): No, the current period is already paid and the next charge is cancelled.\n[10] Customer (00:01:29): Okay, please go ahead.\n[11] Agent (00:01:36): Done. You'll get a confirmation email within an hour.",
+      "legend": "I1 — Subscription Cancellation (0.90) · turn 2 · chars 87-141\nI2 — Pricing Complaint (0.78) · turn 4 · chars 236-313\nI3 — Data Export Request (0.82) · turn 6 · chars 412-486\nI4 — Billing Date Enquiry (0.66) · turn 8 · chars 614-651\nI5 — Upgrade Request (0.21) · turn 9 · chars 679-746",
+      "intent_count": 5
+    },
+    "predictions": [
+      {
+        "model_version": "intent-clf",
+        "score": 1.0,
+        "result": [
+          {
+            "from_name": "evidence",
+            "to_name": "transcript",
+            "type": "labels",
+            "value": {
+              "start": 87,
+              "end": 141,
+              "text": "I want to cancel my subscription, it renews next week.",
+              "labels": [
+                "I1"
+              ]
+            }
+          },
+          {
+            "from_name": "evidence",
+            "to_name": "transcript",
+            "type": "labels",
+            "value": {
+              "start": 236,
+              "end": 313,
+              "text": "It's too expensive now that the discount ended. It went from 9 to 19 a month.",
+              "labels": [
+                "I2"
+              ]
+            }
+          },
+          {
+            "from_name": "evidence",
+            "to_name": "transcript",
+            "type": "labels",
+            "value": {
+              "start": 412,
+              "end": 486,
+              "text": "Before that, can I download my data? I have three years of notes in there.",
+              "labels": [
+                "I3"
+              ]
+            }
+          },
+          {
+            "from_name": "evidence",
+            "to_name": "transcript",
+            "type": "labels",
+            "value": {
+              "start": 614,
+              "end": 651,
+              "text": "And will I be charged for this month?",
+              "labels": [
+                "I4"
+              ]
+            }
+          },
+          {
+            "from_name": "evidence",
+            "to_name": "transcript",
+            "type": "labels",
+            "value": {
+              "start": 679,
+              "end": 746,
+              "text": "the current period is already paid and the next charge is cancelled",
+              "labels": [
+                "I5"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,57 @@
+<View>
+  <Style>
+    .b-wrap { display: flex; gap: 20px; width: 100%; align-items: flex-start; }
+    .b-side { flex: 0 0 360px; position: sticky; top: 12px; }
+    .b-main { flex: 1 1 auto; min-width: 0; max-height: 80vh; overflow-y: auto;
+              border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; }
+    .htx-text { white-space: pre-wrap; font-family: ui-monospace, Menlo, Consolas, monospace;
+                font-size: 13px; line-height: 1.55; }
+  </Style>
+
+  <View className="b-wrap">
+
+    <View className="b-side">
+      <Header value="Review every highlighted intent" />
+      <Text name="ins_1" value="1. Click a highlighted span in the transcript." />
+      <Text name="ins_2" value="2. Apply the I-label shown on that span (I1, I2, …)." />
+      <Text name="ins_3" value="3. Pick a verdict. Repeat for every intent in the legend." />
+      <Text name="ins_4" value="A verdict is saved per span, so each intent must be clicked and answered." />
+
+      <Header size="5" value="Model outputs in this transcript" />
+      <Text name="legend" value="$legend" />
+
+      <View visibleWhen="no-region-selected">
+        <Text name="hint" value="No span selected yet — click a highlight to start." />
+      </View>
+
+      <View visibleWhen="region-selected">
+        <Header value="Verdict for the selected span" />
+        <Choices name="verdict" toName="transcript" perRegion="true" choice="single-radio"
+                 required="true" requiredMessage="Every selected span needs a verdict">
+          <Choice value="Correct" />
+          <Choice value="Incorrect" />
+          <Choice value="Partially correct" />
+          <Choice value="Cannot tell from the evidence" />
+        </Choices>
+        <TextArea name="note" toName="transcript" perRegion="true" rows="1"
+                  placeholder="Optional note (e.g. what the intent should be)" />
+      </View>
+    </View>
+
+    <View className="b-main">
+      <Header size="5" value="Transcript — highlights are the model's evidence for each output" />
+      <Text name="transcript" value="$transcript" granularity="sentence" showLabels="true" />
+      <Labels name="evidence" toName="transcript">
+        <Label value="I1" background="#FFD54F" />
+        <Label value="I2" background="#B3E5FC" />
+        <Label value="I3" background="#C8E6C9" />
+        <Label value="I4" background="#F8BBD0" />
+        <Label value="I5" background="#D1C4E9" />
+        <Label value="I6" background="#FFE0B2" />
+        <Label value="I7" background="#B2DFDB" />
+        <Label value="I8" background="#E0E0E0" />
+      </Labels>
+    </View>
+
+  </View>
+</View>

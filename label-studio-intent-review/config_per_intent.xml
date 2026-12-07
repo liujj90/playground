@@ -1,0 +1,78 @@
+<View>
+  <Style>
+    .ls-wrap { display: flex; gap: 20px; width: 100%; align-items: flex-start; }
+    .ls-side { flex: 0 0 340px; position: sticky; top: 12px; }
+    .ls-main { flex: 1 1 auto; min-width: 0; max-height: 78vh; overflow-y: auto;
+               border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; }
+    .htx-text { white-space: pre-wrap; font-family: ui-monospace, Menlo, Consolas, monospace;
+                font-size: 13px; line-height: 1.55; }
+  </Style>
+
+  <View className="ls-wrap">
+
+    <!-- LEFT: what the model claimed, and where it sits in the transcript -->
+    <View className="ls-side">
+      <Header value="Model output under review" />
+
+      <View style="display:flex;gap:6px">
+        <Text name="lbl_tid" value="Transcript:" />
+        <Text name="tid" value="$transcript_id" />
+        <Text name="lbl_iid" value=" | Output:" />
+        <Text name="iid" value="$intent_id" />
+      </View>
+      <View style="display:flex;gap:6px">
+        <Text name="lbl_conf" value="Confidence:" />
+        <Text name="conf" value="$confidence" />
+      </View>
+
+      <Header size="5" value="Predicted intent" />
+      <Text name="intent_label" value="$intent" />
+
+      <Header size="5" value="Model rationale" />
+      <Text name="rationale" value="$rationale" />
+
+      <Header size="5" value="Evidence quoted by the model" />
+      <Text name="evidence" value="$evidence_text" />
+
+      <Header size="5" value="Where to find it" />
+      <Text name="locator" value="$locator" />
+
+      <Header value="Your judgement" />
+      <Choices name="verdict" toName="transcript" choice="single-radio" required="true"
+               requiredMessage="Pick a verdict before submitting">
+        <Choice value="Correct" />
+        <Choice value="Incorrect" />
+        <Choice value="Partially correct" />
+        <Choice value="Cannot tell from the evidence shown" />
+      </Choices>
+
+      <View visibleWhen="choice-selected" whenTagName="verdict"
+            whenChoiceValue="Incorrect,Partially correct">
+        <Header size="5" value="What should the intent be?" />
+        <TextArea name="correct_intent" toName="transcript" rows="1"
+                  placeholder="Correct intent label, from the taxonomy" />
+      </View>
+
+      <Header size="5" value="Optional checks" />
+      <Choices name="evidence_check" toName="transcript" choice="multiple" showInline="true">
+        <Choice value="Evidence spans are the right place" />
+        <Choice value="Evidence is truncated / needs wider context" />
+        <Choice value="Intent duplicates another output" />
+      </Choices>
+
+      <TextArea name="notes" toName="transcript" placeholder="Optional note for the ML team"
+                rows="2" editable="true" />
+    </View>
+
+    <!-- RIGHT: full transcript. Highlighted text = model evidence (pre-annotation) -->
+    <View className="ls-main">
+      <Header size="5" value="Full transcript — highlighted text is the model's evidence" />
+      <Text name="transcript" value="$transcript" granularity="sentence" showLabels="true" />
+      <Labels name="evidence" toName="transcript">
+        <Label value="Evidence" background="#FFD54F" />
+        <Label value="Missing context" background="#90CAF9" />
+      </Labels>
+    </View>
+
+  </View>
+</View>
